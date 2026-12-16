@@ -3,79 +3,95 @@
 </p>
 
 <p align="center">
-  <a href="#instalación"><strong>Instalación</strong></a> &nbsp;·&nbsp;
+  <a href="portable/n8n.txt"><strong>Copiar instrucciones</strong></a> &nbsp;·&nbsp;
+  <a href="#instalación">Instalar skills</a> &nbsp;·&nbsp;
+  <a href="docs/integracion.md">Usar desde código</a> &nbsp;·&nbsp;
   <a href="#ejemplos">Ejemplos</a> &nbsp;·&nbsp;
-  <a href="#pruebas-locales">Pruebas locales</a> &nbsp;·&nbsp;
-  <a href="https://docs.n8n.io/">Documentación de n8n</a>
+  <a href="#pruebas-locales">Pruebas</a>
 </p>
 
-**¿Qué llegó a guardarse antes de que fallara el flujo?** Estas dos skills ayudan a un agente a responder esa pregunta y a probar una corrección antes de publicarla. Puedes usarlas juntas o instalar solo la que necesites.
+**Investiga ejecuciones de n8n y prueba cambios con el agente que ya utilizas.** Puedes empezar con un chat de texto, instalar dos skills en tu editor o integrar las instrucciones en tu aplicación. Para practicar basta con los ejemplos del repositorio.
 
-| Quieres… | Skill | Qué obtienes |
-| :--- | :--- | :--- |
-| Investigar una ejecución | [`n8n-control-total`](skills/n8n-control-total/SKILL.md) | El primer desvío, las escrituras confirmadas y un plan para recuperar lo pendiente. |
-| Editar un workflow | [`n8n-editor-navegador`](skills/n8n-editor-navegador/SKILL.md) | Un cambio acotado, una prueba con entradas sintéticas y la comprobación del borrador y de la versión publicada. |
+| Tu entorno | Cómo empezar |
+| :--- | :--- |
+| Chat con o sin adjuntos | Copia [`n8n.txt`](portable/n8n.txt) o adjúntalo y escribe tu consulta. |
+| Agente de programación compatible con [Agent Skills](https://agentskills.io/specification) | [Instala las carpetas](#instalación) que necesites. Cada una funciona por separado. |
+| Aplicación, API o modelo local | Lee el [texto en UTF-8](https://raw.githubusercontent.com/MMoreira9451/n8n-agent-skills/main/portable/n8n.txt) desde una copia local y pasa el caso como entrada separada. [Ejemplos en Python y JavaScript](docs/integracion.md). |
+
+## Empieza en un chat
+
+Abre [las instrucciones portátiles](portable/n8n.txt), copia el contenido y añade esta petición. Si tu chat acepta archivos, también puedes adjuntar el TXT y el [caso de ejemplo en JSON](examples/diagnostico.json) y escribir «Usa el TXT como guía y el JSON como mi solicitud».
+
+```text
+Usa las instrucciones de n8n. Solo quiero un diagnóstico.
+El catálogo tiene una ficha para cada pista, Norte y Sur.
+El índice solo contiene Norte. Al crear Sur se agotó el tiempo de espera.
+¿Qué queda pendiente y qué comprobarías antes de reintentar?
+```
+
+**Qué deberías obtener.** El agente distingue la ficha de su vínculo en el índice. Propone verificar el ID de Sur y recuperar solo el vínculo pendiente, sin repetir la creación de las dos pistas.
 
 ## Instalación
 
-Desde la raíz de tu proyecto, ejecuta este comando con [Skills CLI](https://github.com/vercel-labs/skills) y elige las skills que quieras instalar en Codex.
+Desde tu proyecto, ejecuta el instalador interactivo de [Skills CLI](https://github.com/vercel-labs/skills) y elige el agente y las skills que te interesan.
 
 ```sh
-npx skills add MMoreira9451/n8n-agent-skills -a codex
+npx skills add MMoreira9451/n8n-agent-skills
 ```
 
-<details>
-<summary><strong>Instalación manual o con el instalador de Codex</strong></summary>
+| Skill | Cuándo utilizarla |
+| :--- | :--- |
+| [`n8n-control-total`](skills/n8n-control-total/SKILL.md) | Rastrear un evento, explicar un fallo parcial y decidir qué se puede recuperar sin duplicar datos. |
+| [`n8n-editor-navegador`](skills/n8n-editor-navegador/SKILL.md) | Revisar un fragmento de código, preparar un cambio en JSON o en el editor y comprobar el borrador y la publicación. Funciona también sin navegador. |
 
-Descarga el [ZIP del repositorio](https://github.com/MMoreira9451/n8n-agent-skills/archive/refs/heads/main.zip) y copia las carpetas que necesites desde `skills/` a `.agents/skills/` en tu proyecto. Conserva `SKILL.md` y sus subcarpetas.
+### Instalación manual por proyecto
 
-También puedes pedirle a Codex que las instale.
+[Descarga el ZIP](https://github.com/MMoreira9451/n8n-agent-skills/archive/refs/heads/main.zip). Copia desde `skills/` cada carpeta completa en una ubicación que reconozca tu agente. Conserva el nombre de la carpeta, `SKILL.md` y `references/`. El archivo `agents/openai.yaml` aporta metadatos opcionales para Codex.
 
-```text
-Usa $skill-installer para instalar skills/n8n-control-total y
-skills/n8n-editor-navegador desde https://github.com/MMoreira9451/n8n-agent-skills
-```
+| Agente | Carpeta de destino en el proyecto |
+| :--- | :--- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` |
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/` |
+| [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `.github/skills/` en las interfaces compatibles |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/` |
 
-En Codex CLI o en la extensión del IDE, escribe `$` para buscar las skills. Si no aparecen, reinicia Codex y revisa [las ubicaciones de instalación](https://developers.openai.com/codex/skills/).
-
-</details>
-
-Las skills aportan instrucciones al agente. Para consultar una instancia real necesitas una conexión autorizada o una sesión del editor. Puedes practicar con los ejemplos sin dar acceso a tus sistemas.
+En Claude Code, por ejemplo, debe quedar `.claude/skills/n8n-control-total/SKILL.md`. Comprueba que tu agente encuentre la skill antes de usarla. Si no admite el formato o no puede leer archivos, utiliza el [texto para copiar y pegar](portable/n8n.txt).
 
 ## Ejemplos
 
 ### 01 &nbsp; Recuperar un lote sin duplicar datos
 
-> Usa `$n8n-control-total`. El catálogo tiene una ficha para cada pista, Norte y Sur. El índice solo contiene Norte. El flujo terminó con un timeout al crear Sur. Decide qué verificarías antes de reintentar. Limítate al diagnóstico.
-
 | Pista | Catálogo | Índice | Próximo paso |
 | :--- | :---: | :---: | :--- |
 | Norte | Una ficha | Un vínculo | Conservar ambos |
-| Sur | Una ficha | Sin vínculo | Verificar el ID existente y proponer solo el vínculo que falta |
+| Sur | Una ficha | Sin vínculo | Comprobar el ID existente y proponer solo el vínculo que falta |
 
-La respuesta tardía de un servicio puede ocultar una escritura correcta. [Ver el análisis de las dos pistas →](skills/n8n-control-total/references/recuperacion.md)
+Una respuesta tardía puede ocultar una escritura correcta. [Seguir el diagnóstico paso a paso →](skills/n8n-control-total/references/recuperacion.md)
 
 ### 02 &nbsp; Detectar un error de emparejamiento
 
-> Usa `$n8n-editor-navegador`. El lote A está vacío y el B contiene azul y verde. Prepara una prueba del nodo Code que separa las líneas. Invierte el orden de los lotes y comprueba `pairedItem`. No publiques cambios.
+> El lote A está vacío y el B contiene azul y verde. Propón una prueba del nodo Code en JavaScript o Python. Invierte el orden de los lotes y comprueba `pairedItem`. Limítate a datos sintéticos.
 
 **Resultado esperado.** Dos líneas válidas de B y una revisión de A en ambos órdenes. Si solo verificas el total, podrías pasar por alto que una línea quedó asociada al lote equivocado.
 
-[Ver el ejercicio con los dos nodos Code y la condición IF →](skills/n8n-editor-navegador/references/prueba-por-item.md)
+[Ver el ejercicio en los dos lenguajes y la condición IF →](skills/n8n-editor-navegador/references/prueba-por-item.md)
 
 > [!IMPORTANT]
-> Una ejecución manual puede enviar mensajes o escribir en servicios reales. Para ensayar, aísla el tramo y simula sus destinos. Evita compartir credenciales, datos personales o exportaciones de producción.
+> Las instrucciones se pueden usar sin acceso a n8n. Consultar o modificar una instancia requiere herramientas y permisos adecuados. Las ejecuciones manuales pueden escribir en servicios reales. Usa datos ficticios y evita compartir secretos o exportaciones de producción.
 
 ## Pruebas locales
 
-Con Node.js 22 o posterior, ejecuta desde la raíz de este repositorio.
+Ejecuta la prueba del lenguaje que tengas disponible desde la raíz del repositorio. Ambas usan la biblioteca estándar y ejemplos sintéticos.
 
-```sh
-node --test tests/ejemplos.test.mjs
-```
+| Entorno | Comando | Qué comprueba |
+| :--- | :--- | :--- |
+| Node.js 22 o posterior | `node --test tests/ejemplos.test.mjs` | Reemplazos, sintaxis con `await` y asociación de resultados en ambos órdenes. |
+| Python 3.9 o posterior | `python tests/test_ejemplos.py` | Los mismos lotes y vínculos de origen del ejemplo en Python nativo. |
 
-Las [seis pruebas](tests/ejemplos.test.mjs) ejecutan los fragmentos de JavaScript de las guías con datos ficticios. Comprueban reemplazos literales, sintaxis con `await` y vínculos de origen en ambos órdenes. Funcionan sin instalar dependencias ni llamar a n8n.
+Las pruebas verifican la lógica local. La disponibilidad de herramientas, la carga de skills y los lenguajes habilitados en n8n dependen de cada entorno.
 
 ---
 
-Proyecto independiente en español · [Agent Skills](https://agentskills.io/) · [n8n](https://n8n.io/)
+Proyecto independiente en español · [Agent Skills](https://agentskills.io/) · [Documentación de n8n](https://docs.n8n.io/)

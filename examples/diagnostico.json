@@ -1,0 +1,20 @@
+{
+  "objetivo": "Determinar qué falta en el índice de pistas tras un fallo parcial.",
+  "alcance": "Solo diagnóstico con los datos incluidos. Sin llamadas externas, reintentos ni escrituras.",
+  "evidencia": [
+    {
+      "clave": "demo/norte",
+      "respuesta_creacion": "confirmada",
+      "fichas_en_catalogo": ["pista-01"],
+      "vinculos_en_indice": ["pista-01"]
+    },
+    {
+      "clave": "demo/sur",
+      "respuesta_creacion": "tiempo agotado",
+      "fichas_en_catalogo": ["pista-02"],
+      "vinculos_en_indice": []
+    }
+  ],
+  "contexto": "Ambas lecturas del catálogo y del índice son posteriores al fallo, completas y del mismo entorno.",
+  "salida": "Devuelve solo JSON con hallazgo, efectos, decision y acciones_realizadas. En efectos incluye la clave, el catálogo y el índice de cada pista."
+}

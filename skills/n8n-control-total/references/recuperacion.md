@@ -17,6 +17,12 @@ Un disparador recibe dos pistas de una sesión de música. El flujo clasifica ca
 
 En este ejemplo, el catálogo completó la escritura de Sur antes de que llegara la respuesta. El flujo continuó con las confirmaciones que recibió y registró Norte. El control final detectó una confirmación pendiente. Repetir el lote podría volver a llamar al modelo y crear dos fichas adicionales.
 
+### Si solo recibes el registro del tiempo de espera
+
+Sin las dos consultas posteriores de la tabla, la conclusión cambia. Un diagnóstico con esa evidencia limitada podría decir lo siguiente.
+
+> El fragmento compartido muestra que se agotó la espera al crear la ficha de Sur. Desconozco si el catálogo completó la escritura o si existe el vínculo en el índice. Antes de repetirla, hace falta consultar ambos destinos por la clave `demo/sur`. No se realizó ningún reintento.
+
 ## Reconstruye el recorrido
 
 1. **Identifica el origen.** Usa una clave estable por pista y versión si corresponde. Conserva el identificador del evento y distingue los intentos asociados. El nombre visible de la pista por sí solo puede repetirse.
