@@ -6,7 +6,7 @@
       <stop stop-color="#101323"/>
       <stop offset="1" stop-color="#1b1e39"/>
     </linearGradient>
-    <linearGradient id="wire">
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="757" y1="160" x2="840" y2="160">
       <stop stop-color="#ff837e"/>
       <stop offset="1" stop-color="#c1adff"/>
     </linearGradient>
