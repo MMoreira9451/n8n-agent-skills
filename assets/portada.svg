@@ -6,21 +6,19 @@
       <stop stop-color="#101323"/>
       <stop offset="1" stop-color="#1b1e39"/>
     </linearGradient>
-    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="757" y1="160" x2="840" y2="160">
-      <stop stop-color="#ff837e"/>
-      <stop offset="1" stop-color="#c1adff"/>
-    </linearGradient>
     <pattern id="canvas" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="1.6" fill="#acbbeb" opacity=".22"/>
     </pattern>
-    <linearGradient id="fade">
-      <stop stop-color="#111424"/>
-      <stop offset="1" stop-color="#161931" stop-opacity="0"/>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="555" x2="760" y1="0" y2="0">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="white"/>
     </linearGradient>
+    <mask id="dots">
+      <rect width="1200" height="320" rx="22" fill="url(#fade)"/>
+    </mask>
   </defs>
   <rect width="1200" height="320" rx="22" fill="url(#night)"/>
-  <rect x="560" width="640" height="320" rx="22" fill="url(#canvas)"/>
-  <path d="M560 0H730V320H560Z" fill="url(#fade)"/>
+  <rect width="1200" height="320" rx="22" fill="url(#canvas)" mask="url(#dots)"/>
   <g font-family="Arial, Helvetica, sans-serif">
     <path d="M67 77h22m8 0h6" fill="none" stroke="#ff837e" stroke-width="5" stroke-linecap="round"/>
     <text x="122" y="83" fill="#c9c9eb" font-size="17" font-weight="700" letter-spacing="3.4">GUÍAS EN ESPAÑOL</text>
@@ -29,7 +27,7 @@
   </g>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
     <g stroke-width="4">
-      <path d="M757 160H840" stroke="url(#wire)"/>
+      <path d="M757 160H840" stroke="#e0a1c6"/>
       <path d="M931 145C994 145 983 80 1058 80" stroke="#6de3c0"/>
       <path d="M931 175C994 175 983 240 1058 240" stroke="#bca6ff"/>
       <path d="m792 153 7 7-7 7" stroke="#e0a1c6"/>
