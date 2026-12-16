@@ -1,0 +1,5 @@
+interface:
+  display_name: "n8n · Edición y pruebas"
+  short_description: "Prepara cambios de nodos y prueba sus ramas en aislamiento"
+  brand_color: "#7955CC"
+  default_prompt: "Usa $n8n-editor-navegador para proponer un cambio mínimo y una prueba con datos sintéticos, sin publicar el flujo."

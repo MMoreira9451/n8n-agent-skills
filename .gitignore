@@ -1,0 +1,10 @@
+# Entornos locales y archivos temporales
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+node_modules/
+coverage/
+.vscode/
+.idea/

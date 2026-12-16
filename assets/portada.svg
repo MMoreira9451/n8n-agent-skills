@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">n8n Agent Skills</title>
+  <desc id="description">Diagnóstico y edición de workflows. Una señal se divide en dos rutas hacia un nodo de verificación y un nodo de código.</desc>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#101323"/>
+      <stop offset="1" stop-color="#1b1e39"/>
+    </linearGradient>
+    <linearGradient id="wire">
+      <stop stop-color="#ff837e"/>
+      <stop offset="1" stop-color="#c1adff"/>
+    </linearGradient>
+    <pattern id="canvas" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.6" fill="#acbbeb" opacity=".22"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#111424"/>
+      <stop offset="1" stop-color="#161931" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="22" fill="url(#night)"/>
+  <rect x="560" width="640" height="320" rx="22" fill="url(#canvas)"/>
+  <path d="M560 0H730V320H560Z" fill="url(#fade)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M67 77h22m8 0h6" fill="none" stroke="#ff837e" stroke-width="5" stroke-linecap="round"/>
+    <text x="122" y="83" fill="#c9c9eb" font-size="17" font-weight="700" letter-spacing="3.4">GUÍAS EN ESPAÑOL</text>
+    <text x="60" y="181" fill="#f6f7ff" font-size="78" font-weight="700" letter-spacing="-3"><tspan fill="#ff837e">n8n</tspan> Agent Skills</text>
+    <text x="65" y="238" fill="#c5cbe3" font-size="29">Diagnóstico y edición de workflows</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="4">
+      <path d="M757 160H840" stroke="url(#wire)"/>
+      <path d="M931 145C994 145 983 80 1058 80" stroke="#6de3c0"/>
+      <path d="M931 175C994 175 983 240 1058 240" stroke="#bca6ff"/>
+      <path d="m792 153 7 7-7 7" stroke="#e0a1c6"/>
+      <path d="m1006 87 10 3-3 10" stroke="#6de3c0"/>
+      <path d="m1006 233 10-3-3-10" stroke="#bca6ff"/>
+    </g>
+    <g stroke-width="2.5">
+      <rect x="667" y="115" width="90" height="90" rx="45" stroke="#ff837e" fill="#3a2536"/>
+      <rect x="840" y="115" width="91" height="90" rx="20" stroke="#ddd9ff" fill="#292946"/>
+      <rect x="1058" y="38" width="84" height="84" rx="20" stroke="#6de3c0" fill="#15363b"/>
+      <rect x="1058" y="198" width="84" height="84" rx="20" stroke="#bca6ff" fill="#30284c"/>
+    </g>
+    <path d="M718 135 694 164H710L705 185 730 155H714Z" fill="#ff9288" stroke="#ff9288" stroke-width="3"/>
+    <g stroke="#e1e1ff" stroke-width="4">
+      <path d="M868 160h7q9 0 12-10t13-10h4m-29 20q9 0 12 10t13 10h4"/>
+      <path d="m898 134 6 6-6 6m0 28 6 6-6 6"/>
+    </g>
+    <path d="m1082 80 12 12 24-25" stroke="#88f6d2" stroke-width="7"/>
+    <path d="m1089 229-11 11 11 11m22-22 11 11-11 11m-7-28-8 34" stroke="#cfbeff" stroke-width="5"/>
+    <g stroke="#17192e" stroke-width="3">
+      <circle cx="757" cy="160" r="7" fill="#ff837e"/>
+      <circle cx="840" cy="160" r="7" fill="#ddd9ff"/>
+      <circle cx="931" cy="145" r="7" fill="#6de3c0"/>
+      <circle cx="931" cy="175" r="7" fill="#bca6ff"/>
+      <circle cx="1058" cy="80" r="7" fill="#6de3c0"/>
+      <circle cx="1058" cy="240" r="7" fill="#bca6ff"/>
+    </g>
+  </g>
+</svg>

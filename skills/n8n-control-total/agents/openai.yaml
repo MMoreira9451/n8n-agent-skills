@@ -1,0 +1,5 @@
+interface:
+  display_name: "n8n · Diagnóstico y recuperación"
+  short_description: "Rastrea fallos y evita duplicados al recuperar un lote"
+  brand_color: "#0D8573"
+  default_prompt: "Usa $n8n-control-total para explicar qué falló y qué queda pendiente por ítem, sin ejecutar ni cambiar el workflow."
