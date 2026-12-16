@@ -33,7 +33,13 @@ El índice solo contiene Norte. Al crear Sur se agotó el tiempo de espera.
 
 ## Instalación
 
-Desde tu proyecto, ejecuta el instalador interactivo de [Skills CLI](https://github.com/vercel-labs/skills) y elige el agente y las skills que te interesan.
+Desde tu proyecto, usa [Skills CLI](https://github.com/vercel-labs/skills). Puedes ver las dos skills disponibles antes de instalar nada.
+
+```sh
+npx skills add MMoreira9451/n8n-agent-skills --list
+```
+
+Para instalar, usa el comando siguiente. Según el entorno, la herramienta puede detectar tu agente automáticamente o pedirte que elijas uno. Para indicar el destino, añade por ejemplo `-a claude-code` o `-a codex`.
 
 ```sh
 npx skills add MMoreira9451/n8n-agent-skills
